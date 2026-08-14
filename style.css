@@ -1,82 +1,274 @@
-/* Page */
+/* =========================
+   Base
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f6f8;
     margin: 0;
-    padding: 40px;
+    padding: 40px 20px;
+    color: #333;
 }
 
-/* Main container */
+
+/* =========================
+   Main Container
+========================= */
+
 .container {
+    width: 100%;
     max-width: 500px;
-    margin: auto;
+    margin: 0 auto;
     background: white;
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Title */
+
+/* =========================
+   Headings
+========================= */
+
 h1 {
     text-align: center;
     color: #333;
+    margin-top: 0;
+    margin-bottom: 25px;
 }
 
-/* Inputs */
+h2 {
+    margin: 0;
+}
+
+
+/* =========================
+   Summary
+========================= */
+
+.summary {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.income-box,
+.expense-box {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.income-box {
+    background-color: #d4edda;
+}
+
+.expense-box {
+    background-color: #f8d7da;
+}
+
+.income-box h2,
+.expense-box h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+#income,
+#expense {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#income {
+    color: #198754;
+}
+
+#expense {
+    color: #dc3545;
+}
+
+
+/* =========================
+   Form
+========================= */
+
+#transactionForm {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
 input {
     width: 100%;
     padding: 12px;
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+
     border: 1px solid #ccc;
     border-radius: 8px;
-    box-sizing: border-box;
+
+    font-size: 16px;
+    outline: none;
+
+    transition: border-color 0.2s ease;
 }
 
-/* Add button */
+input:focus {
+    border-color: #4caf50;
+}
+
+.input-help {
+    margin: -4px 0 15px;
+    font-size: 12px;
+    color: #777;
+}
+
+
+/* =========================
+   Add Button
+========================= */
+
 #addBtn {
     width: 100%;
     padding: 12px;
+
     border: none;
     border-radius: 8px;
-    background-color: #4CAF50;
+
+    background-color: #4caf50;
     color: white;
+
     font-size: 16px;
+    font-weight: bold;
+
     cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 #addBtn:hover {
-    transform: scale(1.02);
+    background-color: #45a049;
+    transform: translateY(-1px);
 }
 
-/* Transaction list */
-ul {
+#addBtn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================
+   Transactions
+========================= */
+
+.transactions-section {
+    margin-top: 30px;
+}
+
+.transactions-section h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+#list {
     list-style: none;
     padding: 0;
+    margin: 0;
 }
 
-/* Each transaction */
-li {
+#list li {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
 
     background: #f9f9f9;
+
     margin-top: 10px;
     padding: 12px;
 
     border-radius: 8px;
+
+    overflow-wrap: anywhere;
 }
 
-/* remaining amount*/
-h2 {
-    text-align: center;
-    margin-top: 20px;
+.transaction-info {
+    flex: 1;
 }
+
+.transaction-description {
+    display: block;
+    font-weight: bold;
+}
+
+.transaction-amount {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.income-transaction {
+    border-left: 5px solid #198754;
+}
+
+.expense-transaction {
+    border-left: 5px solid #dc3545;
+}
+
+
+/* =========================
+   Delete Button
+========================= */
+
+.delete-btn {
+    flex-shrink: 0;
+
+    background: #ff4d4d;
+    color: white;
+
+    border: none;
+    padding: 6px 10px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: #e60000;
+}
+
+
+/* =========================
+   Empty State
+========================= */
+
+.empty-message {
+    text-align: center;
+    color: #777;
+    margin: 20px 0;
+}
+
+
+/* =========================
+   Balance Card
+========================= */
 
 .balance-card {
-    width: 320px;
-    margin: 25px auto;
+    margin: 30px auto 0;
     padding: 25px;
 
     text-align: center;
@@ -104,17 +296,15 @@ h2 {
         0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
-.balance-card h3 {
-    margin: 0;
+.balance-card h2 {
     font-size: 16px;
     font-weight: 500;
     opacity: 0.9;
-    position: relative;
-    overflow: hidden;
 }
 
 #balance {
     display: block;
+
     margin-top: 10px;
 
     font-size: 40px;
@@ -123,66 +313,30 @@ h2 {
     letter-spacing: 1px;
 }
 
-/* Delete button */
-.delete-btn {
-    background: #ff4d4d;
-    color: white;
-    border: none;
-    padding: 6px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-}
 
-.delete-btn:hover {
-    background: #e60000;
-}
+/* =========================
+   Responsive Design
+========================= */
 
-/* Balance */
-#balance {
-    text-align: center;
-    color: #222;
-    margin-top: 20px;
-}
+@media (max-width: 500px) {
 
-.summary {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 20px 0;
-}
+    body {
+        padding: 20px 10px;
+    }
 
-.income-box,
-.expense-box {
-    flex: 1;
-    text-align: center;
-    padding: 15px;
-    border-radius: 10px;
-}
+    .container {
+        padding: 20px;
+    }
 
-.income-box {
-    background-color: #d4edda;
-}
+    .summary {
+        flex-direction: column;
+    }
 
-.expense-box {
-    background-color: #f8d7da;
-}
+    #list li {
+        align-items: flex-start;
+    }
 
-#income {
-    color: green;
-    font-weight: bold;
-    font-size: 20px;
-}
-
-#expense {
-    color: red;
-    font-weight: bold;
-    font-size: 20px;
-}
-
-.income-transaction {
-    border-left: 5px solid green;
-}
-
-.expense-transaction {
-    border-left: 5px solid red;
+    #balance {
+        font-size: 32px;
+    }
 }
